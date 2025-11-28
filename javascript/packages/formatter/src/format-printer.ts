@@ -227,8 +227,8 @@ export class FormatPrinter extends Printer {
     const originalVisit = this.visit.bind(this)
 
     this.lines = []
-    this.push = () => {}
-    this.pushToLastLine = () => {}
+    this.push = () => { }
+    this.pushToLastLine = () => { }
 
     this.visit = (node: Node) => {
       capturedNodes.push(node)
@@ -535,6 +535,8 @@ export class FormatPrinter extends Printer {
         const attributeValue = this.getAttributeValue(attribute)
         const wouldBeMultiline = this.wouldClassAttributeBeMultiline(attributeValue, indentLength)
 
+        return true;
+
         if (!wouldBeMultiline) {
           return true
         } else {
@@ -797,7 +799,7 @@ export class FormatPrinter extends Printer {
       this.visit(child)
 
       if (lastMeaningfulNode && !hasHandledSpacing) {
-        const shouldAddSpacing = this.shouldAddSpacingBetweenSiblings( null, children, i)
+        const shouldAddSpacing = this.shouldAddSpacingBetweenSiblings(null, children, i)
 
         if (shouldAddSpacing) {
           this.lines.splice(childStartLine, 0, "")
@@ -2338,7 +2340,7 @@ export class FormatPrinter extends Printer {
   }
 
   private isInTextFlowContext(_parent: Node | null, children: Node[]): boolean {
-    const hasTextContent = children.some(child => isNode(child, HTMLTextNode) &&child.content.trim() !== "")
+    const hasTextContent = children.some(child => isNode(child, HTMLTextNode) && child.content.trim() !== "")
     const nonTextChildren = children.filter(child => !isNode(child, HTMLTextNode))
 
     if (!hasTextContent) return false
@@ -2639,7 +2641,7 @@ export class FormatPrinter extends Printer {
     for (const child of children) {
       if (isNode(child, HTMLTextNode)) {
         content += child.content
-      } else if (isNode(child, HTMLElementNode) ) {
+      } else if (isNode(child, HTMLElementNode)) {
         const tagName = getTagName(child)
         const attributes = filterNodes(child.open_tag?.children, HTMLAttributeNode)
         const attributesString = this.renderAttributesString(attributes)
